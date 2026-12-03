@@ -59,8 +59,16 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{filt=b.dataset
  list=ALL.filter(i=>filt=='all'||(filt=='prod'&&i.k=='p')||(filt=='demo'&&i.k=='d'));els.forEach(e=>e.style.display='none');idx=0;pos=0;layout()});
 // form
 $('ask').onclick=()=>$('modal').style.display='flex';$('lc').onclick=()=>$('modal').style.display='none';
-$('lf').onsubmit=async e=>{e.preventDefault();const lm=$('lm'),f=$('lf');if(!API){lm.textContent='الخدمة لسه مش شغالة.';return}
- lm.textContent='جاري الإرسال...';try{const r=await fetch(API+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
- lm.textContent=r.ok?'وصل طلبك، هنكلمك قريب.':'راجع الاسم والرقم وجرب تاني.';if(r.ok)f.reset()}catch{lm.textContent='حصلت مشكلة، جرب تاني.'}};
+const WA='201055365106';
+$('lf').onsubmit=e=>{e.preventDefault();const lm=$('lm'),f=$('lf'),d=Object.fromEntries(new FormData(f));
+ const g=k=>String(d[k]||'').trim();
+ if(!g('name')||!g('phone')){lm.textContent='اكتب الاسم ورقم الموبايل.';return}
+ const txt='طلب موقع أو نظام جديد\nالاسم: '+g('name')+'\nالموبايل: '+g('phone')+'\nنوع النشاط: '+(g('business_type')||'-')+'\nالمطلوب: '+(g('message')||'-');
+ const url='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+ window.__lastWA=url;
+ const w=window.open(url,'_blank');
+ lm.innerHTML='';
+ if(!w){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='افتح واتساب وابعت الرسالة';a.style.cssText='color:#fff;font-weight:700;text-decoration:underline';lm.appendChild(a)}
+ else lm.textContent='تم فتح واتساب، اضغط إرسال هناك.'};
 if(API&&!sessionStorage.v){sessionStorage.v=1;fetch(API+'/view',{method:'POST'}).catch(()=>{})}
 layout();
