@@ -2,42 +2,56 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>TITAN Showroom v100</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>TITAN Showroom</title>
+<meta name="theme-color" content="#08080b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:#05060d;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
-canvas{display:block;position:fixed;inset:0;touch-action:none}
-#top{position:fixed;top:0;left:0;right:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:3}
-#top h1{font-size:18px;letter-spacing:3px;background:linear-gradient(90deg,#ffd76a,#ff4d6d,#6a8cff);-webkit-background-clip:text;color:transparent}
-#top span{font-size:12px;opacity:.7}
-#panel{position:fixed;bottom:0;left:0;right:0;padding:18px;z-index:3;display:flex;justify-content:center;transform:translateY(120%);transition:transform .5s}
-#panel.on{transform:none}
-.box{max-width:560px;width:100%;background:rgba(10,12,28,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,215,106,.4);border-radius:18px;padding:16px 18px;box-shadow:0 0 40px rgba(255,77,109,.25)}
-.box h2{font-size:20px;margin-bottom:4px}.box p{font-size:14px;opacity:.8;line-height:1.7;margin-bottom:10px}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:linear-gradient(90deg,#ffd76a,#ff4d6d);color:#111;margin-bottom:8px}
-.row{display:flex;gap:10px}
-.btn{flex:1;text-align:center;padding:11px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer}
-.go{background:linear-gradient(90deg,#ffd76a,#ff8a4d);color:#111}.back{background:#1b1f3a;color:#fff;flex:.5}
-#bar{position:fixed;top:56px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:3}
-#bar button{background:rgba(10,12,28,.7);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 14px;font-size:13px;cursor:pointer}
-#bar button.on{border-color:#ffd76a;color:#ffd76a}
-#hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:12px;opacity:.55;z-index:2;pointer-events:none}
-#load{position:fixed;inset:0;background:#05060d;display:flex;align-items:center;justify-content:center;z-index:9;font-size:20px;letter-spacing:4px;transition:opacity .8s}
+:root{--gold:#d9b46c;--ink:#f2efe8;--mute:#b9b6ad;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#08080b;color:var(--ink);font-family:Cairo,system-ui,sans-serif}
+canvas{position:fixed;inset:0;display:block;touch-action:none;outline:none}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.65) 100%)}
+header{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 22px 0;pointer-events:none;z-index:3}
+.brand{font-weight:700;letter-spacing:.42em;font-size:13px}
+.brand i{font-style:normal;color:var(--gold)}
+.sub{font-size:12px;color:var(--mute)}
+nav{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(20,20,26,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);z-index:3;transition:opacity .5s,transform .5s}
+nav button{white-space:nowrap;background:none;border:0;color:var(--mute);font:600 13px Cairo;padding:8px 16px;border-radius:99px;cursor:pointer;transition:.3s}
+nav button.on{background:rgba(217,180,108,.14);color:var(--gold)}
+body.focus nav{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+#ask{position:fixed;top:calc(15px + env(safe-area-inset-top));left:20px;z-index:4;background:none;border:1px solid rgba(217,180,108,.5);color:var(--gold);font:600 12px Cairo;padding:6px 14px;border-radius:99px;cursor:pointer}
+#hint{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;font-size:12px;color:var(--mute);letter-spacing:.04em;pointer-events:none;transition:opacity 1s;z-index:2}
+#sheet{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:center;padding:0 14px calc(14px + env(safe-area-inset-bottom));z-index:5;pointer-events:none;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#sheet.on{transform:none;pointer-events:auto}
+.card{width:100%;max-width:520px;padding:20px 22px 18px;border-radius:24px;background:rgba(22,22,28,.72);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.tag{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+.card h2{font-size:26px;font-weight:700;margin:4px 0 2px;line-height:1.25}
+.card p{font-size:14px;color:var(--mute);line-height:1.8;margin-bottom:16px}
+.row{display:flex;gap:8px;align-items:center}
+.go{flex:1;text-align:center;text-decoration:none;color:#15130e;background:var(--gold);font:700 15px Cairo;padding:12px;border-radius:14px}
+.ic{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+#load{position:fixed;inset:0;z-index:9;background:#08080b;display:flex;align-items:center;justify-content:center;letter-spacing:.5em;font-size:12px;color:var(--mute);transition:opacity 1.2s}
+#modal{display:none;position:fixed;inset:0;z-index:8;background:rgba(5,5,8,.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px}
+#lf{display:flex;flex-direction:column;gap:10px;max-width:440px;width:100%}
+#lf input,#lf textarea{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:400 15px Cairo;outline:none}
+#lf input:focus,#lf textarea:focus{border-color:rgba(217,180,108,.6)}
+#lm{font-size:13px;color:var(--mute);min-height:20px}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="load">TITAN ...</div>
-<div id="top"><h1>TITAN SHOWROOM</h1><span>v100 · معرض أعمال عبدالله</span></div>
-<div id="bar"><button id="tour">جولة تلقائية</button><button id="all" class="on">كل الأعمال</button><button id="prod">المنتجات</button><button id="demo">الديموهات</button></div>
-<button id="reqbtn" style="position:fixed;top:100px;right:14px;z-index:3;background:linear-gradient(90deg,#ffd76a,#ff8a4d);color:#111;border:0;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer">اطلب موقعك</button>
-<div id="modal" style="display:none;position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:16px"><form id="lf" class="box" style="display:flex;flex-direction:column;gap:9px"><h2>اطلب موقع أو نظام</h2>
+<div id="load">TITAN</div>
+<canvas id="c"></canvas><div class="vig"></div>
+<header><div class="brand">TITAN<i>.</i>SHOWROOM</div></header>
+<button id="ask">اطلب موقعك</button>
+<div id="hint">اسحب للتجوّل · اضغط على أي عمل</div>
+<nav><button data-f="all" class="on">كل الأعمال</button><button data-f="prod">المنتجات</button><button data-f="demo">الديموهات</button></nav>
+<div id="sheet"><div class="card"><div class="tag" id="ptag"></div><h2 id="pt"></h2><p id="pd"></p><div class="row"><a class="go" id="pgo" target="_blank" rel="noopener">افتح الشغل</a><button class="ic" id="prev" aria-label="السابق">›</button><button class="ic" id="next" aria-label="التالي">‹</button><button class="ic" id="pback" aria-label="رجوع">✕</button></div></div></div>
+<div id="modal"><form id="lf" class="card"><h2>اطلب موقع أو نظام</h2><p>سيب بياناتك وهنرجعلك.</p>
 <input name="name" placeholder="الاسم" required maxlength="80"><input name="phone" placeholder="رقم الموبايل" required inputmode="tel" maxlength="30"><input name="business_type" placeholder="نوع النشاط (عيادة، مطعم...)" maxlength="60"><textarea name="message" rows="3" placeholder="عايز إيه بالظبط؟" maxlength="1000"></textarea><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-999px">
-<div class="row"><button class="btn go" type="submit">ابعت</button><button class="btn back" type="button" id="lc">إغلاق</button></div><p id="lm" style="margin:0"></p></form></div>
-<style>#lf input,#lf textarea{background:#0b0e22;color:#fff;border:1px solid #333a6a;border-radius:10px;padding:10px;font:inherit}</style>
-<div id="hint">اسحب للدوران · اضغط على أي لوحة لتقرّب</div>
-<div id="panel"><div class="box"><span class="tag" id="ptag"></span><h2 id="pt"></h2><p id="pd"></p><div class="row"><a class="btn go" id="pgo" target="_blank" rel="noopener">افتح الشغل</a><button class="btn back" id="pback">رجوع</button></div></div></div>
+<div class="row"><button class="go" type="submit" style="border:0;cursor:pointer">إرسال</button><button class="ic" type="button" id="lc" aria-label="إغلاق">✕</button></div><div id="lm"></div></form></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
 <script>window.SHOWROOM_API="";</script>
 <script type="module" src="app.js"></script>
 </body></html>
