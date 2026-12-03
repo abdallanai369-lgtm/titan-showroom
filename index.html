@@ -3,57 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>TITAN Showroom</title>
-<meta name="theme-color" content="#e9e7e2">
+<title>أعمالي | TITAN Digital</title>
+<meta name="theme-color" content="#0d0e18">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#b4532a;--ink:#17181a;--mute:#6b6a66;--line:rgba(20,20,20,.12)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#e9e7e2;color:var(--ink);font-family:Cairo,system-ui,sans-serif}
-canvas{position:fixed;inset:0;display:block;touch-action:none;outline:none}
-.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(200,196,188,.55) 100%)}
-header{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 22px 0;pointer-events:none;z-index:3}
-.brand{font-weight:700;letter-spacing:.42em;font-size:13px}
-.brand i{font-style:normal;color:var(--gold)}
-.sub{font-size:12px;color:var(--mute)}
-nav{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 30px rgba(60,55,45,.12);z-index:3;transition:opacity .5s,transform .5s}
-nav button{white-space:nowrap;background:none;border:0;color:var(--mute);font:600 13px Cairo;padding:8px 16px;border-radius:99px;cursor:pointer;transition:.3s}
-nav button.on{background:#17181a;color:#fff}
-body.focus nav{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
-#ask{position:fixed;top:calc(15px + env(safe-area-inset-top));left:20px;z-index:4;background:none;border:1px solid rgba(20,20,20,.35);color:var(--ink);background:rgba(255,255,255,.5);font:600 12px Cairo;padding:6px 14px;border-radius:99px;cursor:pointer}
-#hint{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;font-size:12px;color:var(--mute);letter-spacing:.04em;pointer-events:none;transition:opacity 1s;z-index:2}
-#sheet{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:center;padding:0 14px calc(14px + env(safe-area-inset-bottom));z-index:5;pointer-events:none;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-#sheet.on{transform:none;pointer-events:auto}
-.card{width:100%;max-width:520px;padding:20px 22px 18px;border-radius:24px;background:rgba(250,249,246,.82);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--line);box-shadow:0 24px 60px rgba(60,55,45,.22)}
-.tag{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:600}
-.card h2{font-size:26px;font-weight:700;margin:4px 0 2px;line-height:1.25}
-.card p{font-size:14px;color:var(--mute);line-height:1.8;margin-bottom:16px}
-.row{display:flex;gap:8px;align-items:center}
-.go{flex:1;text-align:center;text-decoration:none;color:#fff;background:#17181a;font:700 15px Cairo;padding:12px;border-radius:14px}
-.ic{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
-#load{position:fixed;inset:0;z-index:9;background:#e9e7e2;display:flex;align-items:center;justify-content:center;letter-spacing:.5em;font-size:12px;color:var(--mute);transition:opacity 1.2s}
-#modal{display:none;position:fixed;inset:0;z-index:8;background:rgba(233,231,226,.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px}
-#lf{display:flex;flex-direction:column;gap:10px;max-width:440px;width:100%}
-#lf input,#lf textarea{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:400 15px Cairo;outline:none}
-#lf input:focus,#lf textarea:focus{border-color:#17181a}
-#lm{font-size:13px;color:var(--mute);min-height:20px}
+html,body{height:100%;overflow:hidden;background:#0d0e18;color:#f3f2f7;font-family:Cairo,system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{width:100%;text-align:center;padding:20px 16px 8px;position:relative}
+header h1{font-size:24px;font-weight:700}
+header p{font-size:14px;color:#9d9ad8;margin-top:2px}
+#ask{position:absolute;top:14px;left:14px;background:none;border:1px solid rgba(255,255,255,.28);color:#f3f2f7;font:600 12px Cairo;padding:6px 13px;border-radius:99px;cursor:pointer}
+nav{display:flex;gap:6px;margin:10px 0 4px}
+nav button{background:rgba(255,255,255,.06);border:1px solid transparent;color:#a9a7c4;font:600 13px Cairo;padding:6px 15px;border-radius:99px;cursor:pointer;transition:.25s}
+nav button.on{background:#f3f2f7;color:#12121c}
+#deck{position:relative;flex:1;width:100%;max-width:1200px;min-height:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+#deck:active{cursor:grabbing}
+.card{position:absolute;left:50%;top:44px;width:min(90vw,420px);margin-left:calc(min(90vw,420px) / -2);border-radius:26px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;will-change:transform,opacity;backface-visibility:hidden;text-align:center}
+.shot{border-radius:16px;overflow:hidden;aspect-ratio:8/5;background:#1a1b2a;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.card h2{font-size:21px;font-weight:700;margin-top:6px;line-height:1.3}
+.card .sub{font-size:14px;margin-top:-6px}
+.card a.go{display:block;text-decoration:none;font:700 16px Cairo;padding:13px;border-radius:99px;margin-top:4px}
+.tools{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 0 4px;direction:ltr}
+.tools button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:none;color:#f3f2f7;font-size:18px;cursor:pointer}
+.tools button:disabled{opacity:.25}
+#dots{display:flex;gap:7px;align-items:center;min-width:70px;justify-content:center}
+#dots i{width:8px;height:8px;border-radius:50%;background:#4a49a8;transition:.3s;cursor:pointer}
+#dots i.on{background:#fff;width:22px;border-radius:8px}
+#dots i.sm{transform:scale(.6);opacity:.6}
+footer{font-size:13px;color:#8d8ba8;padding:6px 0 12px;letter-spacing:.02em;direction:ltr}
+#modal{display:none;position:fixed;inset:0;z-index:8;background:rgba(8,8,16,.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px}
+#lf{display:flex;flex-direction:column;gap:10px;max-width:440px;width:100%;background:#151626;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px}
+#lf h2{font-size:20px}#lf p{font-size:14px;color:#a9a7c4}
+#lf input,#lf textarea{background:rgba(255,255,255,.05);color:#f3f2f7;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px;font:400 15px Cairo;outline:none}
+#lf input:focus,#lf textarea:focus{border-color:#8f8cf0}
+.row{display:flex;gap:8px}
+#lf .send{flex:1;background:#f3f2f7;color:#12121c;border:0;border-radius:99px;font:700 15px Cairo;padding:12px;cursor:pointer}
+#lf .x{width:46px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;cursor:pointer}
+#lm{font-size:13px;color:#a9a7c4;min-height:20px}
 </style>
 </head>
 <body>
-<div id="load">TITAN</div>
-<canvas id="c"></canvas><div class="vig"></div>
-<header><div class="brand">TITAN<i>.</i>SHOWROOM</div></header>
-<button id="ask">اطلب موقعك</button>
-<div id="hint">اسحب للتجوّل · اضغط على أي عمل</div>
-<nav><button data-f="all" class="on">كل الأعمال</button><button data-f="prod">المنتجات</button><button data-f="demo">الديموهات</button></nav>
-<div id="sheet"><div class="card"><div class="tag" id="ptag"></div><h2 id="pt"></h2><p id="pd"></p><div class="row"><a class="go" id="pgo" target="_blank" rel="noopener">افتح الشغل</a><button class="ic" id="prev" aria-label="السابق">›</button><button class="ic" id="next" aria-label="التالي">‹</button><button class="ic" id="pback" aria-label="رجوع">✕</button></div></div></div>
-<div id="modal"><form id="lf" class="card"><h2>اطلب موقع أو نظام</h2><p>سيب بياناتك وهنرجعلك.</p>
+<header><button id="ask">اطلب موقعك</button><h1>أعمالي</h1><p>اسحب يمين أو شمال وشوف المشروع اللي يعجبك</p></header>
+<nav><button data-f="all" class="on">الكل</button><button data-f="prod">المنتجات</button><button data-f="demo">الديموهات</button></nav>
+<div id="deck"></div>
+<div class="tools"><button id="prev" aria-label="السابق">←</button><div id="dots"></div><button id="next" aria-label="التالي">→</button></div>
+<footer>Developed by Titan Digital · 01055365106</footer>
+<div id="modal"><form id="lf"><h2>اطلب موقع أو نظام</h2><p>سيب بياناتك وهنرجعلك.</p>
 <input name="name" placeholder="الاسم" required maxlength="80"><input name="phone" placeholder="رقم الموبايل" required inputmode="tel" maxlength="30"><input name="business_type" placeholder="نوع النشاط (عيادة، مطعم...)" maxlength="60"><textarea name="message" rows="3" placeholder="عايز إيه بالظبط؟" maxlength="1000"></textarea><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-999px">
-<div class="row"><button class="go" type="submit" style="border:0;cursor:pointer">إرسال</button><button class="ic" type="button" id="lc" aria-label="إغلاق">✕</button></div><div id="lm"></div></form></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<div class="row"><button class="send" type="submit">إرسال</button><button class="x" type="button" id="lc">✕</button></div><div id="lm"></div></form></div>
 <script src="shots1.js"></script>
 <script src="shots2.js"></script>
 <script>window.SHOWROOM_API="";</script>
-<script type="module" src="app.js"></script>
+<script src="app.js"></script>
 </body></html>
