@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>TITAN Showroom v100</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#05060d;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+canvas{display:block;position:fixed;inset:0;touch-action:none}
+#top{position:fixed;top:0;left:0;right:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:3}
+#top h1{font-size:18px;letter-spacing:3px;background:linear-gradient(90deg,#ffd76a,#ff4d6d,#6a8cff);-webkit-background-clip:text;color:transparent}
+#top span{font-size:12px;opacity:.7}
+#panel{position:fixed;bottom:0;left:0;right:0;padding:18px;z-index:3;display:flex;justify-content:center;transform:translateY(120%);transition:transform .5s}
+#panel.on{transform:none}
+.box{max-width:560px;width:100%;background:rgba(10,12,28,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,215,106,.4);border-radius:18px;padding:16px 18px;box-shadow:0 0 40px rgba(255,77,109,.25)}
+.box h2{font-size:20px;margin-bottom:4px}.box p{font-size:14px;opacity:.8;line-height:1.7;margin-bottom:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:linear-gradient(90deg,#ffd76a,#ff4d6d);color:#111;margin-bottom:8px}
+.row{display:flex;gap:10px}
+.btn{flex:1;text-align:center;padding:11px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer}
+.go{background:linear-gradient(90deg,#ffd76a,#ff8a4d);color:#111}.back{background:#1b1f3a;color:#fff;flex:.5}
+#bar{position:fixed;top:56px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:3}
+#bar button{background:rgba(10,12,28,.7);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 14px;font-size:13px;cursor:pointer}
+#bar button.on{border-color:#ffd76a;color:#ffd76a}
+#hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:12px;opacity:.55;z-index:2;pointer-events:none}
+#load{position:fixed;inset:0;background:#05060d;display:flex;align-items:center;justify-content:center;z-index:9;font-size:20px;letter-spacing:4px;transition:opacity .8s}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="load">TITAN ...</div>
+<div id="top"><h1>TITAN SHOWROOM</h1><span>v100 · معرض أعمال عبدالله</span></div>
+<div id="bar"><button id="tour">جولة تلقائية</button><button id="all" class="on">كل الأعمال</button><button id="prod">المنتجات</button><button id="demo">الديموهات</button></div>
+<button id="reqbtn" style="position:fixed;top:100px;right:14px;z-index:3;background:linear-gradient(90deg,#ffd76a,#ff8a4d);color:#111;border:0;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer">اطلب موقعك</button>
+<div id="modal" style="display:none;position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:16px"><form id="lf" class="box" style="display:flex;flex-direction:column;gap:9px"><h2>اطلب موقع أو نظام</h2>
+<input name="name" placeholder="الاسم" required maxlength="80"><input name="phone" placeholder="رقم الموبايل" required inputmode="tel" maxlength="30"><input name="business_type" placeholder="نوع النشاط (عيادة، مطعم...)" maxlength="60"><textarea name="message" rows="3" placeholder="عايز إيه بالظبط؟" maxlength="1000"></textarea><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-999px">
+<div class="row"><button class="btn go" type="submit">ابعت</button><button class="btn back" type="button" id="lc">إغلاق</button></div><p id="lm" style="margin:0"></p></form></div>
+<style>#lf input,#lf textarea{background:#0b0e22;color:#fff;border:1px solid #333a6a;border-radius:10px;padding:10px;font:inherit}</style>
+<div id="hint">اسحب للدوران · اضغط على أي لوحة لتقرّب</div>
+<div id="panel"><div class="box"><span class="tag" id="ptag"></span><h2 id="pt"></h2><p id="pd"></p><div class="row"><a class="btn go" id="pgo" target="_blank" rel="noopener">افتح الشغل</a><button class="btn back" id="pback">رجوع</button></div></div></div>
+<script>window.SHOWROOM_API="";</script>
+<script type="module" src="app.js"></script>
+</body></html>
